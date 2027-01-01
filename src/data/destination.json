@@ -1,24 +1,38 @@
 {
-  "_note": "Destination overview. Fill per derived site; empty strings render placeholder blocks on the home page. `utility` powers the Destination Utility widget — leave null to hide. `hero_image` follows the IMAGE CONTRACT (see README): null renders a text hero; when present it is ALSO the og:image source (hero/OG same-source rule).",
-  "name": "",
-  "slug": "",
-  "country": "",
-  "summary": "",
-  "answer_first": "",
+  "_note": "Destination overview. All facts verified 2027-01-01 against two official domains: georgia.travel (Georgian National Tourism Administration resort page) and apa.gov.ge (Agency of Protected Areas, Borjomi-Kharagauli park page). Park/trail fees NOT claimed - APA tariff page returns 404 during the site's test-mode rebuild; stop-loss applied. hero_image null = text hero.",
+  "name": "Borjomi",
+  "slug": "borjomi",
+  "country": "Georgia",
+  "summary": "Borjomi is Georgia's spa town in a forested valley: volcanic mineral water rising from 9-10 km deep, a lush historic park, and the gate to Borjomi-Kharagauli, Georgia's first national park. This guide tracks what the national tourism administration and the protected-areas agency publish, check date included.",
+  "answer_first": "Borjomi is a resort town in south-central Georgia built around volcanic mineral water that has risen from 9-10 km deep for more than 1,500 years - the water that made the town's name an ambassador of Georgia in 32 countries. Above it spreads Borjomi-Kharagauli National Park: established 1995 as independent Georgia's first international-standard national park, 64,737 hectares across four regions, part of the Emerald Network. Tbilisi is two hours away by road, and every visit to the park starts with registration at the Borjomi or Kharagauli visitor centre.",
   "hero_image": null,
   "coordinates": null,
-  "at_a_glance": [],
-  "quick_facts": [],
-  "vibe": null,
-  "skip_if": "",
-  "regions": [],
-  "utility": null,
-  "_shape": {
-    "hero_image": "{ src, width, height, focal_point, alt, credit, license, origin } — focal_point is an object-position string like '50% 35%'",
-    "coordinates": "{ lat, lng } | null",
-    "at_a_glance": "[{ label, value, as_of? }] — 3-4 hard-number capsules for the mobile decision strip; empty array hides the slot",
-    "quick_facts": "[{ key, label, value, lat?, lng? }] — entity-disambiguation block (second screen). key ∈ area|coordinates|region|gateway|timezone|currency|language|best_window; entries with empty value are not rendered; coordinates entries may carry numeric lat/lng for schema.org geo. Double-written into the home TouristDestination JSON-LD (additionalProperty/geo/containedInPlace)",
-    "vibe": "{ crowd_level: low|moderate|high, heat_or_rain_risk: low|moderate|high, pace: slow|balanced|packed } | null",
-    "skip_if": "editorial honesty slot: who this destination is NOT for — string, optional, never auto-generated"
-  }
+  "at_a_glance": [
+    { "label": "National park", "value": "Est. 1995, 64,737 ha", "as_of": "2027-01-01" },
+    { "label": "Mineral water", "value": "From 9-10 km deep, 1,500+ years" },
+    { "label": "From Tbilisi", "value": "2:00 hr by road" },
+    { "label": "Mineral export", "value": "Sold in 32 countries" }
+  ],
+  "quick_facts": [
+    { "key": "region", "value": "Samtskhe-Javakheti region, south-central Georgia - a spa town in a forested mountain valley", "label": "Region" },
+    { "key": "gateway", "value": "Tbilisi 2:00 hr, Kutaisi 2:00 hr, Batumi 4:15 hr by road", "label": "Gateway" },
+    { "key": "currency", "value": "Georgian lari (GEL)", "label": "Currency" },
+    { "key": "language", "value": "Georgian", "label": "Language" },
+    { "key": "area", "value": "A compact spa town wrapped around Borjomi Park, with the national park rising behind it and Likani, Tsemi and Tsaghveri as neighbouring resorts", "label": "The plan" }
+  ],
+  "vibe": { "crowd_level": "moderate", "heat_or_rain_risk": "low", "pace": "slow" },
+  "skip_if": "Skip Borjomi if you want alpine ski terrain - the slopes belong to neighbouring Bakuriani. Skip it if you expect the national park to be a walk-up experience: every visit starts with registration at the Borjomi or Kharagauli visitor centre, valid ID in hand, and the long trails ask for planning.",
+  "regions": [
+    {
+      "slug": "borjomi-town-park",
+      "name": "Borjomi: the town and the park",
+      "summary": "The spa core the tourism administration pages out: Borjomi Park with the Ekaterine Spring, the 1890 bottling-plant building, the park-entrance cable car, the sulfur pools 2.5 km up the marked path, the cuckoo-train narrow-gauge railway and the 40,000-object Museum of Local Lore."
+    },
+    {
+      "slug": "borjomi-national-park",
+      "name": "Borjomi: the national park and lakes",
+      "summary": "Borjomi-Kharagauli National Park's 64,737 hectares - hiking, camping, birdwatching and picnicking country - plus Tabatskuri village on its lake 60 km away and Kakhisi Lake's camping shore."
+    }
+  ],
+  "utility": null
 }

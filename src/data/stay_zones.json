@@ -1,4 +1,41 @@
 {
-  "_note": "Stay decision layer 1: compare zones BEFORE individual properties (distance, transport, tradeoffs). Empty `zones` hides the whole layer — no fake comparisons. Every zone carries a fact status + source (images, if any, follow the IMAGE CONTRACT).",
-  "zones": []
+  "_note": "Stay decision layer 1: compare zones BEFORE individual properties (distance, transport, tradeoffs). Zone claims kept to what the official pages support (park-wrapped town with hotels from five-star to homestays; park gates at Borjomi and Kharagauli visitor centres; lake camping at Tabatskuri and Kakhisi). No individual properties listed - no merchant clues, no invented hotels.",
+  "zones": [
+    {
+      "id": "town-core",
+      "name": "Borjomi town core",
+      "summary": "The spa heart around Borjomi Park: hotels from five-star names like Borjomi Likani to hostels and family homestays, the Ekaterine Spring, the park-entrance cable car and the museum within a walk.",
+      "distance_to_center": "You are in it",
+      "transport": "On foot in town; taxi or marshrutka for the park gates and lakes further out",
+      "best_for": "First-timers who want the water, the park and the museum at the doorstep",
+      "tradeoffs": "The busiest pocket of the valley, and the park registration desk is still a formal step away",
+      "status": "verified",
+      "source_url": "https://georgia.travel/resorts/borjomi",
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "neighbouring-resorts",
+      "name": "Neighbouring resorts (Likani, Tsemi, Tsaghveri)",
+      "summary": "The ring of smaller resort settlements the tourism administration lists around Borjomi: Likani with its palace and park, Tsemi and Tsaghveri by the Eiffel Bridge and the cuckoo-train railway, and Bakuriani for the slopes.",
+      "distance_to_center": "Minutes by road from the town core",
+      "transport": "Car or taxi; the narrow-gauge railway ties some of the valley together",
+      "best_for": "Travellers who prefer quiet resort air and a base for the valley's history",
+      "tradeoffs": "Fewer dinner choices, and every town errand means a ride",
+      "status": "verified",
+      "source_url": "https://georgia.travel/resorts/borjomi",
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "park-and-lakes",
+      "name": "National park and lakes",
+      "summary": "The 64,737-hectare park itself, its Borjomi and Kharagauli visitor centres, and the camping shores of Kakhisi Lake and Tabatskuri village 60 km out - where the hiking and birdwatching start.",
+      "distance_to_center": "From the town edge to 60 km away",
+      "transport": "Car or pre-arranged transfer is the practical choice",
+      "best_for": "Hikers, birders and campers choosing rooms for the trailhead",
+      "tradeoffs": "Park visits begin with registration and ID checks, and services thin out fast",
+      "status": "verified",
+      "source_url": "https://apa.gov.ge/En/ProtectedAreas/ProtectedAreaDetails?areaId=5",
+      "checked_on": "2027-01-01"
+    }
+  ]
 }
