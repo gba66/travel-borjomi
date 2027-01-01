@@ -1,32 +1,119 @@
 ---
 import { site } from '../config/site.config';
 
+interface Props {
+  path?: string;
+}
+
+const { path = Astro.url.pathname } = Astro.props;
+const isHome = path === '/';
+
 const navItems = [
-  { href: '/things-to-do/', label: 'Things to do' },
-  { href: '/where-to-stay/', label: 'Where to stay' },
-  { href: '/getting-here/', label: 'Getting here' },
-  { href: '/when-to-visit/', label: 'When to visit' },
-  { href: '/guides/', label: 'Guides' },
+  { href: '/things-to-do/', label: 'Sights', index: '01' },
+  { href: '/where-to-stay/', label: 'Stay', index: '02' },
+  { href: '/getting-here/', label: 'Arrive', index: '03' },
+  { href: '/when-to-visit/', label: 'Season', index: '04' },
+  { href: '/guides/', label: 'Guides', index: '05' },
 ];
 
-const path = Astro.url.pathname;
-const isCurrent = (href: string) => path === href || path.startsWith(href);
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
 
-<header class="site-header">
-  <div class="container site-header__inner">
-    <a class="site-header__brand" href="/">
-      <span class="site-header__seal" aria-hidden="true">{site.name.charAt(0).toUpperCase()}</span>
-      <span class="site-header__wordmark">{site.name}</span>
-    </a>
-    <nav aria-label="Primary">
-      <ul class="site-header__nav">
-        {navItems.map((item) => (
-          <li>
-            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
-          </li>
-        ))}
-      </ul>
+<div class:list={['of-shell', { 'of-shell--overlay': isHome, 'of-shell--solid': !isHome }]} data-of-shell>
+  <header class="of-header" data-of-header>
+    <div class="of-header__inner">
+      <button
+        class="of-menu-button"
+        type="button"
+        data-of-menu
+        aria-expanded="false"
+        aria-controls="of-mobile-menu"
+      >
+        <span class="of-menu-lines" aria-hidden="true"><i></i><i></i></span>
+        <span data-of-menu-label>Index</span>
+      </button>
+
+      <a class="of-brand" href="/" aria-label={`${site.name} home`}>
+        <svg class="of-brand__mark" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <path
+              d="M21 3v8"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              transform={`rotate(${i * 30} 21 21)`}
+            />
+          ))}
+          <circle cx="21" cy="21" r="3.1" fill="currentColor" />
+        </svg>
+        <span>Borjomi</span>
+      </a>
+
+      <nav class="of-desktop-nav" aria-label="Primary">
+        <ul>
+          {navItems.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <a class="of-plan-link" href="/getting-here/">
+        Plan the route
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <nav class="of-mobile-menu" id="of-mobile-menu" data-of-mobile aria-label="Mobile primary">
+      {navItems.map((item) => (
+        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+          <small>{item.index}</small>
+          <span>{item.label}</span>
+          <i aria-hidden="true">→</i>
+        </a>
+      ))}
+      <a class="of-mobile-menu__cta" href="/getting-here/">Plan the route →</a>
     </nav>
-  </div>
-</header>
+  </header>
+</div>
+
+<script>
+  const shell = document.querySelector<HTMLElement>('[data-of-shell]');
+  const header = document.querySelector<HTMLElement>('[data-of-header]');
+  const menuButton = document.querySelector<HTMLButtonElement>('[data-of-menu]');
+  const mobileMenu = document.querySelector<HTMLElement>('[data-of-mobile]');
+  const menuLabel = document.querySelector<HTMLElement>('[data-of-menu-label]');
+
+  if (shell && header) {
+    const sync = () => shell.classList.toggle('is-scrolled', window.scrollY > 24);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync, { passive: true });
+    window.addEventListener('load', sync);
+    window.addEventListener('pageshow', sync);
+    document.addEventListener('scroll', sync, { passive: true, capture: true });
+  }
+
+  if (menuButton && mobileMenu && header) {
+    const setOpen = (open: boolean) => {
+      header.classList.toggle('is-open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+      if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Index';
+    };
+
+    menuButton.addEventListener('click', () => {
+      setOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+  }
+</script>

@@ -40,11 +40,6 @@ const utility = destination.utility as {
 
 const latestGuides = await getCollection('guides', ({ data }) => !data.draft);
 
-const hero = theme.overrides.hero;
-const isEditorial = hero === 'editorial';
-const isCompact = hero === 'compact';
-const isIndex = hero === 'index';
-
 // Entity disambiguation: quick_facts double-written as the visible second-screen
 // <dl> AND as TouristDestination JSON-LD (additionalProperty / geo / containedInPlace).
 const quickFacts = ((destination.quick_facts ?? []) as QuickFact[]).filter((f) => f.value && f.value.trim());
@@ -78,7 +73,6 @@ const graph = [
 // it doubles as the og:image (hero/OG same-source rule).
 const heroImage = destination.hero_image;
 const focal = heroImage?.focal_point ?? '50% 50%';
-const heroPlate = Boolean(heroImage);
 const regions = (destination.regions ?? []) as { slug: string; name: string; summary: string }[];
 const regionImages: Record<string, { src: string; alt: string; width: number; height: number; credit: string; license: string; focal_point: string }> = {};
 ---
@@ -90,30 +84,88 @@ const regionImages: Record<string, { src: string; alt: string; width: number; he
   image={heroImage?.src ?? null}
   graph={graph}
 >
-  <section class:list={['hero', { 'hero--plate': heroPlate, 'hero--compact': isCompact && !heroPlate, 'hero--index': isIndex && !heroPlate, 'hero--editorial': isEditorial && !heroPlate }]}>
+  <section class="of-hero" aria-label={`${destination.name} introduction`}>
     {heroImage && (
-      <figure class="hero__figure">
+      <div class="of-hero__media">
         <img
-          class="hero__image"
           src={heroImage.src}
           alt={heroImage.alt || destination.name}
           width={heroImage.width}
           height={heroImage.height}
           fetchpriority="high"
-          style={`aspect-ratio: ${heroImage.width} / ${heroImage.height}; object-position: ${focal};`}
+          style={`object-position: ${focal};`}
         />
-        <figcaption class="hero__credit">{heroImage.credit} · {heroImage.license}</figcaption>
-      </figure>
+      </div>
     )}
-    <div class="hero__text">
-      <p class="hero__kicker">{destination.country}</p>
-      <h1>{destination.name || site.name}</h1>
-      {destination.summary && <p class="hero__summary">{destination.summary}</p>}
+    <div class="of-hero__veil"></div>
+
+    <div class="of-hero__inner">
+      <div class="of-hero__copy">
+        <p class="of-eyebrow">{destination.country} · Samtskhe-Javakheti</p>
+        <h1>Mineral water,<br /><em>forest silence.</em></h1>
+        {destination.summary && <p class="of-hero__summary">{destination.summary}</p>}
+        <div class="of-hero__actions">
+          <a class="of-line-link" href="/getting-here/">
+            <span>Plan the arrival</span>
+            <i aria-hidden="true">→</i>
+          </a>
+          <a class="of-quiet-link" href="/guides/">Read the field guide</a>
+        </div>
+      </div>
+
+      <aside class="of-ledger" aria-label="Borjomi at a glance">
+        <div class="of-ledger__head">
+          <p>Borjomi field notes</p>
+          <span>Checked 2027</span>
+        </div>
+        <dl>
+          {(destination.at_a_glance ?? []).map((item) => (
+            <div class="of-ledger__item">
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <a href="/getting-here/">Arrival and transport notes <span aria-hidden="true">↗</span></a>
+      </aside>
     </div>
+
+    {heroImage && (
+      <p class="of-hero__credit">{heroImage.credit} · {heroImage.license}</p>
+    )}
+    <a class="of-scroll-cue" href="#of-valley-index">
+      <span>Explore the valley</span>
+      <b aria-hidden="true">↓</b>
+    </a>
+  </section>
+
+  <section class="of-index" id="of-valley-index" aria-label="Plan a Borjomi trip">
+    <div class="of-section-label">
+      <p class="of-eyebrow">Valley index</p>
+      <h2>Choose the next practical chapter.</h2>
+    </div>
+    <nav aria-label="Trip chapters">
+      {collections.map((item, index) => (
+        <a href={item.href}>
+          <small>{String(index + 1).padStart(2, '0')}</small>
+          <span>{item.label}</span>
+          <i aria-hidden="true">→</i>
+        </a>
+      ))}
+      <a href="/guides/">
+        <small>05</small>
+        <span>Verified guides</span>
+        <i aria-hidden="true">→</i>
+      </a>
+    </nav>
   </section>
 
   {sections.map((section) => {
-    if (section === 'answer') return <AnswerFirst text={destination.answer_first} />;
+    if (section === 'answer') return (
+      <div class="of-answer-anchor">
+        <AnswerFirst text={destination.answer_first} />
+      </div>
+    );
     if (section === 'glance') return <AtAGlanceStrip capsules={(destination.at_a_glance as { label: string; value: string; as_of?: string }[]) ?? []} />;
     if (section === 'quick-facts') return <EntityQuickFacts facts={quickFacts} />;
     if (section === 'destination')
