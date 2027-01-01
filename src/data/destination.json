@@ -5,22 +5,68 @@
   "country": "Georgia",
   "summary": "Borjomi is Georgia's spa town in a forested valley: volcanic mineral water rising from 9-10 km deep, a lush historic park, and the gate to Borjomi-Kharagauli, Georgia's first national park. This guide tracks what the national tourism administration and the protected-areas agency publish, check date included.",
   "answer_first": "Borjomi is a resort town in south-central Georgia built around volcanic mineral water that has risen from 9-10 km deep for more than 1,500 years - the water that made the town's name an ambassador of Georgia in 32 countries. Above it spreads Borjomi-Kharagauli National Park: established 1995 as independent Georgia's first international-standard national park, 64,737 hectares across four regions, part of the Emerald Network. Tbilisi is two hours away by road, and every visit to the park starts with registration at the Borjomi or Kharagauli visitor centre.",
-  "hero_image": null,
+  "hero_image": {
+    "src": "/images/borjomi/borjomi-park-1600.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Borjomi Central Park with forested mountains and the Borjomula river valley in Georgia",
+    "credit": "Kober",
+    "license": "CC0",
+    "origin": "licensed",
+    "focal_point": "50% 50%"
+  },
   "coordinates": null,
   "at_a_glance": [
-    { "label": "National park", "value": "Est. 1995, 64,737 ha", "as_of": "2027-01-01" },
-    { "label": "Mineral water", "value": "From 9-10 km deep, 1,500+ years" },
-    { "label": "From Tbilisi", "value": "2:00 hr by road" },
-    { "label": "Mineral export", "value": "Sold in 32 countries" }
+    {
+      "label": "National park",
+      "value": "Est. 1995, 64,737 ha",
+      "as_of": "2027-01-01"
+    },
+    {
+      "label": "Mineral water",
+      "value": "From 9-10 km deep, 1,500+ years"
+    },
+    {
+      "label": "From Tbilisi",
+      "value": "2:00 hr by road"
+    },
+    {
+      "label": "Mineral export",
+      "value": "Sold in 32 countries"
+    }
   ],
   "quick_facts": [
-    { "key": "region", "value": "Samtskhe-Javakheti region, south-central Georgia - a spa town in a forested mountain valley", "label": "Region" },
-    { "key": "gateway", "value": "Tbilisi 2:00 hr, Kutaisi 2:00 hr, Batumi 4:15 hr by road", "label": "Gateway" },
-    { "key": "currency", "value": "Georgian lari (GEL)", "label": "Currency" },
-    { "key": "language", "value": "Georgian", "label": "Language" },
-    { "key": "area", "value": "A compact spa town wrapped around Borjomi Park, with the national park rising behind it and Likani, Tsemi and Tsaghveri as neighbouring resorts", "label": "The plan" }
+    {
+      "key": "region",
+      "value": "Samtskhe-Javakheti region, south-central Georgia - a spa town in a forested mountain valley",
+      "label": "Region"
+    },
+    {
+      "key": "gateway",
+      "value": "Tbilisi 2:00 hr, Kutaisi 2:00 hr, Batumi 4:15 hr by road",
+      "label": "Gateway"
+    },
+    {
+      "key": "currency",
+      "value": "Georgian lari (GEL)",
+      "label": "Currency"
+    },
+    {
+      "key": "language",
+      "value": "Georgian",
+      "label": "Language"
+    },
+    {
+      "key": "area",
+      "value": "A compact spa town wrapped around Borjomi Park, with the national park rising behind it and Likani, Tsemi and Tsaghveri as neighbouring resorts",
+      "label": "The plan"
+    }
   ],
-  "vibe": { "crowd_level": "moderate", "heat_or_rain_risk": "low", "pace": "slow" },
+  "vibe": {
+    "crowd_level": "moderate",
+    "heat_or_rain_risk": "low",
+    "pace": "slow"
+  },
   "skip_if": "Skip Borjomi if you want alpine ski terrain - the slopes belong to neighbouring Bakuriani. Skip it if you expect the national park to be a walk-up experience: every visit starts with registration at the Borjomi or Kharagauli visitor centre, valid ID in hand, and the long trails ask for planning.",
   "regions": [
     {

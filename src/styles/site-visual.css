@@ -1,0 +1,42 @@
+/* Per-site visual grammar — adapted from the Oceanfye reference template. */
+/* Oceanfye grammar: deep spruce & pale mist, quiet serif display, 8px precision. */
+h1, h2, h3 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; text-transform: none; }
+h1 { letter-spacing: -0.025em; }
+h2 { font-family: 'Inter', Arial, sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.site-header {
+  padding-block: 0;
+  border-bottom: 1px solid #cfd8d3;
+}
+.site-header__inner {
+  border: 0;
+  border-radius: 0;
+  background: #2e4343;
+}
+.site-header__seal { border-radius: 3px; border-color: rgba(232, 234, 234, 0.5); }
+.site-header__nav a { color: rgba(232, 234, 234, 0.78); }
+.site-header__nav a:hover, .site-header__nav a[aria-current='page'] { color: #ffffff; }
+
+.hero--plate { height: clamp(520px, 85vh, 850px); margin-top: 0; }
+.hero--plate .hero__figure::after {
+  background: linear-gradient(180deg, rgba(24, 35, 34, 0.30) 0%, rgba(24, 35, 34, 0.34) 42%, rgba(24, 35, 34, 0.88) 100%);
+}
+.hero--plate h1 {
+  font-size: clamp(3.2rem, 2rem + 5vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-transform: none;
+}
+.hero--plate .hero__credit { border-radius: 4px; border-color: rgba(232, 234, 234, 0.32); }
+.hero--plate .hero__kicker { letter-spacing: 0.2em; }
+
+.region-card__media { padding: 10px; border-radius: 8px; background: #e8eaea; }
+.region-card__media img { border-radius: 4px; }
+.region-card__media figcaption { border-radius: 4px; background: rgba(46, 67, 67, 0.86); }
+.region-card__name { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.15rem; text-transform: none; }
+.home-collections__grid .card, .utility-widget, .logistics-note { border-radius: 8px; }
+.site-footer { background: #182322; }
+
+@media (max-width: 760px) {
+  .hero--plate { margin-top: 0; }
+}
